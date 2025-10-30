@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Legal Assistant Chatbot</title>
+  <style>
+    body { font-family: Arial; max-width: 900px; margin: auto; padding:20px; }
+    #chatbox { border: 1px solid #ccc; padding: 10px; height: 420px; overflow-y: auto; }
+    .msg { margin-bottom: 12px; }
+    .user { color: #0b6; }
+    .bot { color: #06b; }
+  </style>
+</head>
+<body>
+  <h2>Legal Assistant Chatbot (Civil & Personal Status Law)</h2>
+
+  <div id="chatbox"></div>
+  <input id="question" placeholder="Ask a legal question..." style="width:75%"/>
+  <button onclick="sendMessage()">Send</button>
+
+  <h4>Upload Document:</h4>
+  <input type="file" id="fileInput" />
+  <button onclick="uploadFile()">Upload</button>
+
+<script>
+async function sendMessage(){
+  const q = document.getElementById('question').value;
+  if(!q) return;
+  appendMsg('user', q);
+  document.getElementById('question').value = '';
+  const fd = new FormData();
+  fd.append('question', q);
+  const resp = await fetch('/api/chat/', {method:'POST', body:fd});
+  const j = await resp.json();
+  appendMsg('bot', j.answer || JSON.stringify(j));
+}
+async function uploadFile(){
+  const f = document.getElementById('fileInput').files[0];
+  if(!f) return alert('Choose a file');
+  const fd = new FormData();
+  fd.append('file', f);
+  const r = await fetch('/api/ingest/', {method:'POST', body: fd});
+  const j = await r.json();
+  alert('Uploaded: ' + (j.filename || JSON.stringify(j)));
+}
+function appendMsg(role, text){
+  const box = document.getElementById('chatbox');
+  const p = document.createElement('div');
+  p.className = 'msg ' + role;
+  p.textContent = (role.toUpperCase() + ': ') + text;
+  box.appendChild(p);
+  box.scrollTop = box.scrollHeight;
+}
+</script>
+</body>
+</html>

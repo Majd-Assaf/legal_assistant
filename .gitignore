@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+.eggs/
+*.egg-info/
+*.egg
+
+# Virtual environments
+.env
+.venv/
+venv/
+env/
+.Python
+
+# Unit test / coverage reports
+.pytest_cache/
+.coverage*
+htmlcov/
+
+# Type checkers / linters
+.mypy_cache/
+.ruff_cache/
+.pytype/
+
+# IDEs / Editors
+.vscode/
+.idea/
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Django / project-specific
+# SQLite database
+/db.sqlite3
+
+# App data
+/meta.db
+/chatbot/meta.db
+
+# Models and large binaries
+/models/ggml-model.bin
+
+# User uploads
+/uploads/
+
+# Logs
+*.log
+
+# Misc
+*.bak
+*.tmp
